@@ -72,6 +72,7 @@ Pure deterministic rendering and post-render QA engine supporting dual backends 
 - Render via Playwright viewport `1080x1920`, `deviceScaleFactor=1`, parallel workers, JPEG q95, then `ffmpeg` H.264 CRF 21 + AAC `320 kb/s`.
 - FFmpeg native AAC overshoots ~+3 dB true peak below `320 kb/s`; always encode `320 kb/s` and verify `ebur128 peak=true` (`-14 LUFS`, `TP <= -1`).
 - `qa_video.py` freeze check (`192 px`, `MAD < 0.5`) flags static holds — keep low-frequency motion (120 BPM glow pulse + slow push-in) that survives x264 CRF 21, and use feathered radial ellipse gradients instead of hard rectangular light sweeps.
+- **Dark-OLED & Lit-Only Grain Discipline**: Keep pure `#000000` dark voids clean by masking film grain strictly to lit pixels (`luma > 0.02`), and for dark 9:16 TikTok/Reels exports use `H.264 High L4.2` + `aq-mode=3` + `bt709` + `+faststart` (`< 72 MB`) to prevent gray macroblocking on dark glows.
 
 ---
 
