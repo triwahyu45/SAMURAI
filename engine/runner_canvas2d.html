@@ -13,7 +13,10 @@
 </head>
 <body>
 <canvas id="stage" width="1920" height="1080"></canvas>
-<script src="three.min.js"></script>
+<script type="module">
+import * as THREE from './three.module.min.js';
+window.THREE = THREE;
+</script>
 <script src="samurai-core.js"></script>
 <script src="spec-runner.js"></script>
 <script>

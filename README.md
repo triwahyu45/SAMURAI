@@ -33,7 +33,7 @@ git clone https://github.com/triwahyu45/SAMURAI.git ~/.claude/skills/SAMURAI
 ## Included Files
 
 - `SKILL.md` — Engine rules, 9:16 pitfalls, & Self-Audit Gate
-- `engine/` — `samurai-core.js`, `spec-runner.js`, `runner_canvas2d.html`, `three.min.js`, bundled `fonts/`
+- `engine/` — `samurai-core.js`, `spec-runner.js`, `runner_canvas2d.html`, `three.module.min.js` (Three.js r187 ESM), bundled `fonts/`
 - `schema/` — `scene_spec.schema.json`, `fix_card.schema.json`, & validation examples
 - `scripts/` — `validate_spec.py`, `render_samurai_cli.py`, `qa_video.py`, `sfx_synth.py`, `transcribe_beats.py`, `audit_all_frames.py`, `audit_motion_ssim.py`
 

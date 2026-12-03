@@ -2,7 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-CORE_JS = Path(r"C:\Users\hando\.gemini\config\skills\samurai-engine\engine\samurai-core.js")
+CORE_JS = Path(__file__).resolve().parent.parent / "engine" / "samurai-core.js"
 
 
 def rk4_spring(t_target: float, stiffness: float = 320.0, damping: float = 18.0, mass: float = 1.0, dt: float = 1e-4) -> float:
