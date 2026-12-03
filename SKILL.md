@@ -1,6 +1,8 @@
 ---
-name: SAMURAI
-description: Use when validating or rendering a scene_spec.json file into MP4 video, muxing audio to loudness targets, or running automated post-render QA metrics (validasi, render video dari spec, cek QA). Do NOT use when writing a creative brief, treatment, storyboard, timeline, or choosing visual style.
+name: samurai
+description: Deterministic video renderer validating scene_spec.json into MP4, muxing audio to loudness targets, and running automated post-render QA metrics. Use when validating or rendering a scene_spec.json file into MP4 video. Do NOT use when writing a creative brief, treatment, storyboard, or choosing visual style (use director or studio).
+license: MIT (vendored fonts OFL-1.1, three.js MIT)
+compatibility: Python 3.10+, Node.js, Playwright Chromium, FFmpeg
 ---
 
 # Samurai — Katana Motion Execution & QA Engine

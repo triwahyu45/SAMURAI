@@ -1,0 +1,41 @@
+name: skill-ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate SKILL.md frontmatter (agentskills.io spec)
+        run: |
+          python3 - <<'PY'
+          import re, pathlib, sys
+          txt = pathlib.Path("SKILL.md").read_text(encoding="utf-8")
+          m = re.match(r"^---\r?\n(.*?)\r?\n---", txt, re.DOTALL)
+          assert m, "Missing YAML frontmatter"
+          fm = m.group(1)
+          nm = re.search(r"^name:\s*([a-z0-9-]+)\s*$", fm, re.M)
+          ds = re.search(r"^description:\s*(.+)\s*$", fm, re.M)
+          lc = re.search(r"^license:\s*(.+)\s*$", fm, re.M)
+          assert nm, "Invalid lowercase name in SKILL.md"
+          assert ds and len(ds.group(1)) <= 1024, "Invalid/missing description"
+          assert lc, "Missing license field"
+          assert pathlib.Path("LICENSE").is_file(), "Missing LICENSE file"
+          print(f"Frontmatter OK: name={nm.group(1)}, desc={len(ds.group(1))} chars")
+          PY
+      - name: Compile check Python scripts
+        run: |
+          if [ -d scripts ]; then
+            python3 -m compileall -q scripts
+          fi
+      - name: Run gitleaks secret scan
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks detect --source . --no-banner --redact
