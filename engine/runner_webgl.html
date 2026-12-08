@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Samurai Engine — WebGL Spec Runner</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #070709; }
+  canvas#stage { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script>
+window.samuraiReady = false;
+window.SamuraiCanvasTextureDrawers = window.SamuraiCanvasTextureDrawers || {};
+window.__threeReady = new Promise((resolve) => { window.__resolveThreeReady = resolve; });
+</script>
+<script type="module">
+import * as THREE from './three.module.min.js';
+window.THREE = THREE;
+if (window.__resolveThreeReady) window.__resolveThreeReady(THREE);
+</script>
+<script src="samurai-core.js"></script>
+<script src="webgl-runner.js"></script>
+<script>
+window.loadSamuraiSpec = async function (spec) {
+  await window.__threeReady;
+  if (document.fonts) {
+    await Promise.all(Array.from(document.fonts).map((ff) => ff.load().catch(() => null)));
+    await document.fonts.ready;
+  }
+  const canvas = document.getElementById('stage');
+  const w = (spec && spec.meta && spec.meta.width) || 1920;
+  const h = (spec && spec.meta && spec.meta.height) || 1080;
+  canvas.width = w;
+  canvas.height = h;
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  document.documentElement.style.width = w + 'px';
+  document.documentElement.style.height = h + 'px';
+  document.body.style.width = w + 'px';
+  document.body.style.height = h + 'px';
+  window.renderFrame = window.SamuraiWebGLRunner.createWebGLRunner(canvas, spec);
+  window.samuraiReady = true;
+};
+</script>
+</body>
+</html>

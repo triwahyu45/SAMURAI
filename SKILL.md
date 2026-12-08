@@ -1,6 +1,6 @@
 ---
 name: samurai
-description: Deterministic video renderer validating scene_spec.json into MP4, muxing audio to loudness targets, and running automated post-render QA metrics. Use when validating or rendering a scene_spec.json file into MP4 video. Do NOT use when writing a creative brief, treatment, storyboard, or choosing visual style (use director or studio).
+description: "PRIMARY deterministic Katana scene_spec.json MP4 renderer & validator (validate_spec.py JSONPath schema checks, canvas2d/webgl MP4 render, audio mux, qa_video.py metrics). NOT for creative briefs, storyboards, or 3-pass Critic QA fix_card.json (use director or studio)."
 license: MIT (vendored fonts OFL-1.1, three.js MIT)
 compatibility: Python 3.10+, Node.js, Playwright Chromium, FFmpeg
 ---

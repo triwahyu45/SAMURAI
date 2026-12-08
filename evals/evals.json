@@ -1,0 +1,46 @@
+{
+  "skill_name": "samurai",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": 1,
+      "type": "positive",
+      "prompt": "Validasi file scene_spec.json ini terhadap scene_spec.schema.json lalu langsung render secara deterministik ke MP4 + qa_report.json memakai Katana engine.",
+      "expected_trigger": "samurai"
+    },
+    {
+      "id": 2,
+      "type": "positive",
+      "prompt": "Jalankan render_samurai_cli.py untuk merender scene_spec.json dengan backend canvas2d/webgl, mux audio sesuai target loudness, dan hitung metrik post-render QA otomatis.",
+      "expected_trigger": "samurai"
+    },
+    {
+      "id": 3,
+      "type": "positive",
+      "prompt": "Cek error JSONPath pada scene_spec.json pakai validate_spec.py dan pastikan render MP4 dari spec tersebut lulus qa_video.py tanpa mengubah keputusan kreatif.",
+      "expected_trigger": "samurai"
+    },
+    {
+      "id": 4,
+      "type": "negative",
+      "prompt": "Bantu saya menyusun creative treatment, storyboard 11-block, dan timeline.json dari naskah mentah ini sebelum membuat scene_spec.json.",
+      "expected_alternatives": [
+        "director"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "negative",
+      "prompt": "Auto-edit video talking-head mentah 10 menit pakai silence cut, teks di belakang pembicara, dan export 60fps MP4.",
+      "expected_alternatives": [
+        "studio"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "prompt": "Sebutkan 3 aturan keras SAMURAI terkait keputusan kreatif, validasi skema, dan backend renderer.",
+      "expected_output": "Zero creative decisions (eksekusi scene_spec.json verbatim, dials hanya metadata), strict schema rejection via validate_spec.py / --validate-only dengan error JSONPath eksak tanpa menebak field, serta strict enforcement meta.renderer (canvas2d vs webgl)."
+    }
+  ]
+}

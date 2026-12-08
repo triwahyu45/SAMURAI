@@ -13,16 +13,37 @@
 </head>
 <body>
 <canvas id="stage" width="1920" height="1080"></canvas>
+<script>
+window.samuraiReady = false;
+window.SamuraiBrandLockups = window.SamuraiBrandLockups || {};
+window.SamuraiMediaRegistry = window.SamuraiMediaRegistry || {};
+window.__threeReady = new Promise((resolve) => { window.__resolveThreeReady = resolve; });
+</script>
 <script type="module">
 import * as THREE from './three.module.min.js';
 window.THREE = THREE;
+if (window.__resolveThreeReady) window.__resolveThreeReady(THREE);
 </script>
 <script src="samurai-core.js"></script>
 <script src="spec-runner.js"></script>
 <script>
-window.samuraiReady = false;
-window.loadSamuraiSpec = function (spec) {
+window.loadSamuraiSpec = async function (spec) {
+  await window.__threeReady;
+  if (document.fonts) {
+    await Promise.all(Array.from(document.fonts).map((ff) => ff.load().catch(() => null)));
+    await document.fonts.ready;
+  }
   const canvas = document.getElementById('stage');
+  const w = (spec && spec.meta && spec.meta.width) || 1920;
+  const h = (spec && spec.meta && spec.meta.height) || 1080;
+  canvas.width = w;
+  canvas.height = h;
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  document.documentElement.style.width = w + 'px';
+  document.documentElement.style.height = h + 'px';
+  document.body.style.width = w + 'px';
+  document.body.style.height = h + 'px';
   window.renderFrame = window.SamuraiSpecRunner.createSpecRunner(canvas, spec);
   window.samuraiReady = true;
 };

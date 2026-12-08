@@ -143,7 +143,7 @@
     },
 
     solve(track, t) {
-      if (typeof track === 'number') return track;
+      if (typeof track === 'number' || typeof track === 'string' || typeof track === 'boolean') return track;
       const kfs = Array.isArray(track) ? track : (track && Array.isArray(track.keyframes) ? track.keyframes : null);
       if (!kfs || kfs.length === 0) return 0;
       if (kfs.length === 1 || t <= kfs[0].t) return kfs[0].v;
@@ -154,6 +154,9 @@
         if (t <= k1.t) {
           const dur = k1.t - k0.t;
           if (dur <= 0) return k1.v;
+          if (typeof k0.v !== 'number' || typeof k1.v !== 'number') {
+            return t < k1.t ? k0.v : k1.v;
+          }
           const u = (t - k0.t) / dur;
           const e = this.evalEase(k0.ease || k1.ease || 'linear', u, dur);
           return k0.v + (k1.v - k0.v) * e;
