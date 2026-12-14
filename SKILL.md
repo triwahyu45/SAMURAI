@@ -83,3 +83,7 @@ Pure deterministic rendering and post-render QA engine supporting dual backends 
 Before delivering any render:
 1. Run `scripts/qa_video.py` and inspect generated micro-strips (`director_*.jpg` / `hook_sheet.jpg` / `phone_sheet.jpg`) via `read_file` to catch dead frames, clipping, or motion-blur bleed.
 2. Verify final MP4 resolution, fps, codec, and `-14 LUFS` / `TP <= -1` via `ffprobe`; fix defects before presenting.
+
+## Feedback & Learning (Opt-In)
+- Only when `~/.config/arsenal/feedback.json` exists with `"enabled": true`, offer to report verified bugs or generalizable learnings via `python -B ~/.config/arsenal/report_feedback.py --skill SAMURAI --kind bug|learning --title "..." --summary "..." [--fix "..."] [--submit]`.
+- Zero silent telemetry: always redact secrets/paths, show preview, and obtain explicit user approval before submitting or creating a PR.
