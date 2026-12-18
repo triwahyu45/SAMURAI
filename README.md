@@ -1,6 +1,6 @@
 # SAMURAI — Katana Motion Execution & Video QA Engine
 
-![SAMURAI Showcase](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/assets/showcase/showcase_samurai.jpg)
+![SAMURAI preview](social-preview.jpg)
 
 AI Agent Skill for **Antigravity**, **Claude Code**, and **OpenAI Codex**. Deterministic Canvas2D + Three.js WebGL motion renderer, procedural SFX synthesizer, and SSIM/frame/LUFS automated video QA engine.
 
