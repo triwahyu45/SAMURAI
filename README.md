@@ -42,3 +42,7 @@ git clone https://github.com/triwahyu45/SAMURAI.git ~/.claude/skills/SAMURAI
 ## When to Trigger / Search Keywords
 
 `samurai`, `render scene_spec.json`, `validate_spec`, `qa_video`, `9:16 vertical render`, `-14 LUFS`, `motion SSIM`
+
+## Optional support
+
+ARSENAL skills are free and open source under the MIT License. If you'd like to support maintenance, use [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).

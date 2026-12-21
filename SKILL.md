@@ -84,6 +84,8 @@ Before delivering any render:
 1. Run `scripts/qa_video.py` and inspect generated micro-strips (`director_*.jpg` / `hook_sheet.jpg` / `phone_sheet.jpg`) via `read_file` to catch dead frames, clipping, or motion-blur bleed.
 2. Verify final MP4 resolution, fps, codec, and `-14 LUFS` / `TP <= -1` via `ffprobe`; fix defects before presenting.
 
+Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+
 ## Updates & Feedback (Optional)
 
 - **Weekly update check (read-only):** At most every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet` (zero telemetry, never auto-overwrites; disable with `--disable`).
