@@ -49,6 +49,7 @@ Pure deterministic rendering and post-render QA engine supporting dual backends 
 
 ## Engine Assets & Contracts
 
+- `templates/minimal_scene_spec.json` & `references/katana-cli-quickstart.md` — Valid starter spec & CLI quickstart.
 - `schema/scene_spec.schema.json` — Scene specification contract (draft 2020-12).
 - `schema/fix_card.schema.json` — Revision ticket contract (draft 2020-12).
 - `engine/samurai-core.js` — Canvas2D primitives, `LAYER_REGISTRY_TYPES`, cut-clamped `4x/12x` shutter accumulator, optical finish, and `PBRCube3D`.

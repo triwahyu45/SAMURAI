@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "duration_frames": 90,
+    "audio_path": null,
+    "clock_source": "music",
+    "renderer": "canvas2d",
+    "shutter_samples": 4,
+    "shutter_angle": 180,
+    "linear_light": true
+  },
+  "dials": {
+    "clock": "music",
+    "continuity": "cut_on_beat",
+    "register": "clean",
+    "text_policy": "type_as_hero"
+  },
+  "camera": {
+    "type": "ortho2d",
+    "position": {
+      "x": [{ "t": 0, "v": 0 }],
+      "y": [{ "t": 0, "v": 0 }]
+    },
+    "zoom": [
+      { "t": 0, "v": 1.0 },
+      { "t": 3.0, "v": 1.05, "ease": "easeOut" }
+    ]
+  },
+  "scenes": [
+    { "id": "s01_intro", "start_frame": 0, "end_frame": 90 }
+  ],
+  "layers": [
+    {
+      "id": "bg",
+      "type": "panel_bg",
+      "z": 0,
+      "scene_id": "s01_intro",
+      "tracks": {
+        "hex": [{ "t": 0, "v": "#090B10" }],
+        "glowHex": [{ "t": 0, "v": "#1B2230" }]
+      }
+    },
+    {
+      "id": "headline",
+      "type": "animated_text",
+      "z": 10,
+      "scene_id": "s01_intro",
+      "transform": {
+        "x": [{ "t": 0, "v": 960 }],
+        "y": [{ "t": 0, "v": 540 }]
+      },
+      "tracks": {
+        "opacity": [
+          { "t": 0, "v": 0 },
+          { "t": 0.25, "v": 1, "ease": "expoOut" }
+        ]
+      },
+      "props": {
+        "text": "KATANA",
+        "font": "900 220px sans-serif",
+        "color": "#F4F1EA"
+      }
+    }
+  ],
+  "transitions": [],
+  "beats": [
+    {
+      "frame": 15,
+      "strength": 0.9,
+      "hero_layer_id": "headline",
+      "sfx_id": "impact_sub"
+    }
+  ]
+}
