@@ -1,6 +1,6 @@
 ---
 name: samurai
-description: "PRIMARY deterministic Katana scene_spec.json MP4 renderer & validator (validate_spec.py JSONPath schema checks, canvas2d/webgl MP4 render, audio mux, qa_video.py metrics). NOT for creative briefs, storyboards, or 3-pass Critic QA fix_card.json (use director or studio)."
+description: "PRIMARY deterministic Katana scene_spec.json MP4 renderer & validator (validate_spec.py JSONPath schema checks, canvas2d/webgl MP4 render, audio mux, qa_video.py metrics). Use when validating or rendering Katana scene_spec.json to MP4. NOT for creative briefs, storyboards, or 3-pass Critic QA fix_card.json (use director or studio)."
 license: MIT (vendored fonts OFL-1.1, three.js MIT)
 compatibility: Python 3.10+, Node.js, Playwright Chromium, FFmpeg
 ---
@@ -78,6 +78,11 @@ Pure deterministic rendering and post-render QA engine supporting dual backends 
 - **Dark-OLED & Lit-Only Grain Discipline**: Keep pure `#000000` dark voids clean by masking film grain strictly to lit pixels (`luma > 0.02`), and for dark 9:16 TikTok/Reels exports use `H.264 High L4.2` + `aq-mode=3` + `bt709` + `+faststart` (`< 72 MB`) to prevent gray macroblocking on dark glows.
 
 ---
+
+## Example Prompt → Output
+
+- *Prompt:* "Validate and render `scene_spec.json` at 30fps with audio and QA."
+- *Output:* `validate_spec.py` exit `0` + rendered MP4 (`-14 LUFS`, `TP <= -1`) + `qa_video.py` report (`qa_report.json`, `hook_sheet.jpg`, `phone_sheet.jpg`).
 
 ## Mandatory Self-Audit & Revise-Before-Delivery Gate
 
