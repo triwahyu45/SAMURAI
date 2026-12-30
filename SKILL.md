@@ -102,6 +102,10 @@ Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https:
 ## Auto-Git (Mandatory for Code Projects)
 - Auto `git init` + binary-safe `.gitignore` (rendered `.mp4`, frame dumps, temp QA dirs, `.env*`) if missing, and create structured `git commit` (`feat:`/`fix:`/`chore:`) after every verified engine/spec/script iteration.
 
+## Auto-Fix First
+
+- **Auto-fix first:** When hitting solvable local blockers (GPU/WebGPU/headless fallback flags like `--use-angle=swiftshader`, Windows DPI `device_scale_factor=1`, `EPERM` lock retry, stale sync/lock drift, missing venv path), diagnose, fix, and verify automatically before reporting — never stop to ask back. (Still never bypass auth/anti-bot/security checks or run destructive/paid actions without consent.)
+
 ## Updates & Feedback (Optional)
 
 - **Weekly update check (read-only):** At most every 7 days, run `python -B scripts/check_updates.py --quiet` (or `~/.config/arsenal/check_updates.py --quiet` when hub-installed; zero telemetry, never auto-overwrites; disable with `--disable`).
