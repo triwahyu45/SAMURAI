@@ -1,0 +1,4 @@
+interface:
+  display_name: "SAMURAI"
+  short_description: "Specify motion and build deterministic scene layouts."
+  brand_color: "#E84B36"
